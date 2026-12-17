@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貓咪逃脫 Cat Escape – PixelCraft</title>
+<meta name="description" content="Cat Escape: relax, train your brain and collect 100 cats. 貓咪逃脫：放鬆心情、鍛鍊大腦、收集 100 隻貓咪。">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Cat Escape 貓咪逃脫">
+<meta property="og:image" content="img/header_en.jpg">
+<style>
+  :root { --bg:#e6f6f3; --teal:#6cc3b9; --card:#fffaf2; --ink:#4a2e1c; --soft:#7a5a48; --accent:#ef8c3c; --gold:#ffd65c; --line:#f0dcc6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.7 -apple-system, "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK TC", sans-serif; }
+  a { color:#c0661f; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:1100px; margin:0 auto; padding:14px 18px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; text-decoration:none; color:var(--ink); }
+  .brand img { width:40px; height:40px; border-radius:10px; }
+  .langs { display:flex; gap:6px; flex-wrap:wrap; }
+  .langs button { border:0; background:#fff; color:var(--ink); padding:6px 12px; border-radius:999px; font:600 14px inherit; cursor:pointer; box-shadow:0 2px 0 #d9c3ad; }
+  .langs button.on { background:var(--accent); color:#fff; box-shadow:0 2px 0 #c06a24; }
+  .hero { max-width:1100px; margin:0 auto; padding:0 18px; }
+  .hero img { width:100%; height:clamp(230px,42vw,470px); object-fit:cover; border-radius:26px; display:block; box-shadow:0 14px 34px rgba(40,90,84,.25); }
+  .intro { text-align:center; max-width:760px; margin:34px auto 10px; padding:0 18px; }
+  .intro h1 { font-size:clamp(30px,6vw,48px); margin:0; color:var(--gold); -webkit-text-stroke:2px #5c341e; paint-order:stroke fill; text-shadow:0 4px 0 rgba(60,30,10,.25); }
+  .intro p { color:var(--soft); margin:10px 0 0; font-size:19px; }
+  .cta { display:inline-flex; align-items:center; gap:10px; margin-top:22px; background:#111; color:#fff; padding:12px 24px; border-radius:14px; text-decoration:none; font-weight:700; }
+  .cta small { display:block; font-weight:400; font-size:12px; opacity:.8; line-height:1.2; }
+  .cta svg { width:26px; height:26px; fill:#fff; }
+  .shots { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:28px 18px 18px; max-width:1100px; margin:0 auto; }
+  .shots img { width:220px; flex:0 0 auto; border-radius:22px; scroll-snap-align:center; box-shadow:0 8px 20px rgba(40,90,84,.2); }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; max-width:1100px; margin:18px auto; padding:0 18px; }
+  .f { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; }
+  .f .ico { font-size:34px; }
+  .f h3 { margin:6px 0 4px; font-size:20px; }
+  .f p { margin:0; color:var(--soft); font-size:16px; }
+  .modes { max-width:1100px; margin:30px auto; padding:0 18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .mode { background:#fff; border-radius:24px; padding:26px; border:3px solid var(--teal); }
+  .mode h2 { margin:0 0 8px; font-size:24px; }
+  .mode ul { margin:0; padding-left:20px; }
+  footer { text-align:center; padding:30px 18px 44px; color:var(--soft); font-size:14px; }
+  footer img { width:110px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="#"><img src="img/icon.png" alt=""><span data-t="name"></span></a>
+  <div class="langs">
+    <button data-set="zh">繁中</button><button data-set="en">EN</button><button data-set="ja">日本語</button><button data-set="ko">한국어</button>
+  </div>
+</div>
+
+<div class="hero"><img id="hero" src="img/header_zh.jpg" alt="Cat Escape"></div>
+
+<div class="intro">
+  <h1 data-t="name"></h1>
+  <p data-t="tag"></p>
+  <a class="cta" id="store" href="#">
+    <svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
+    <span><small data-t="dl1"></small><span data-t="dl2"></span></span>
+  </a>
+</div>
+
+<div class="shots" id="shots"></div>
+
+<div class="modes">
+  <div class="mode"><h2 data-t="m1"></h2><ul data-list="m1l"></ul></div>
+  <div class="mode"><h2 data-t="m2"></h2><ul data-list="m2l"></ul></div>
+</div>
+
+<div class="features">
+  <div class="f"><div class="ico">🍃</div><h3 data-t="f1"></h3><p data-t="f1d"></p></div>
+  <div class="f"><div class="ico">🧠</div><h3 data-t="f2"></h3><p data-t="f2d"></p></div>
+  <div class="f"><div class="ico">🎯</div><h3 data-t="f3"></h3><p data-t="f3d"></p></div>
+  <div class="f"><div class="ico">🐱</div><h3 data-t="f4"></h3><p data-t="f4d"></p></div>
+</div>
+
+<footer>
+  <img src="img/mascot.png" alt="">
+  <p><a href="privacy.html" data-t="privacy"></a> ・ <a href="mailto:pixelcraft.games59@gmail.com" data-t="contact"></a></p>
+  <p>© 2026 PixelCraft</p>
+</footer>
+
+<script>
+// After the game is live, paste its App Store link here, e.g. "https://apps.apple.com/app/id1234567890"
+const APP_STORE_URL = "";
+
+const T = {
+  zh: { name:"貓咪逃脫", tag:"每天 30 分鐘・放鬆心情・鍛鍊大腦・收集 100 隻貓咪",
+    dl1:"即將登陸", dl2:"App Store", dl1live:"立即下載",
+    m1:"第一款：貓咪逃脫", m1l:["點一下貓咪，牠會朝面向的方向跑走","看清方向、想好次序，讓所有貓咪安全逃走","100 個關卡由淺入深，連擊越多獎勵越多"],
+    m2:"第二款：填色謎題", m2l:["依照每行每列的數字填滿格子","完成後像素畫會變出一隻可愛貓咪","100 題，慢慢挑戰，越玩越專注"],
+    f1:"放鬆心情", f1d:"溫馨手繪畫風加上輕鬆音樂，每天屬於你的療癒時光。",
+    f2:"鍛鍊大腦", f2d:"訓練邏輯推理、觀察力和規劃能力。",
+    f3:"訓練專注力", f3d:"填色謎題讓你靜下心來，一格一格完成。",
+    f4:"收集 100 隻貓咪", f4d:"廚師貓、醫生貓、消防員貓……每一隻都有驚喜。",
+    privacy:"私隱政策", contact:"聯絡我們" },
+  en: { name:"Cat Escape", tag:"30 cozy minutes a day · Relax · Train your brain · Collect 100 cats",
+    dl1:"Coming soon on the", dl2:"App Store", dl1live:"Download on the",
+    m1:"Game 1: Cat Escape", m1l:["Tap a cat and it runs the way it faces","Plan the right order so every cat escapes","100 levels from easy to tricky, with combo bonuses"],
+    m2:"Game 2: Picture Puzzle", m2l:["Fill the grid using the numbers on each row and column","Finish it and the pixels turn into a cute cat","100 puzzles to solve at your own pace"],
+    f1:"Relax", f1d:"Warm hand-drawn art and soothing music for your daily calm.",
+    f2:"Train Your Brain", f2d:"Build logic, observation and planning skills.",
+    f3:"Sharpen Your Focus", f3d:"Picture puzzles help you slow down and concentrate.",
+    f4:"Collect 100 Cats", f4d:"Chef Cat, Doctor Cat, Firefighter Cat… every cat is a surprise.",
+    privacy:"Privacy Policy", contact:"Contact" },
+  ja: { name:"ねこ脱出", tag:"1日30分・癒し・脳トレ・ねこ100匹コレクション",
+    dl1:"近日配信", dl2:"App Store", dl1live:"今すぐダウンロード",
+    m1:"ゲーム1：ねこ脱出", m1l:["ねこをタップすると向いている方向へ走ります","順番を考えて、すべてのねこを逃がそう","全100ステージ、コンボでボーナス"],
+    m2:"ゲーム2：お絵かきパズル", m2l:["各行・各列の数字どおりにマスを塗ろう","完成するとドット絵がかわいいねこに","全100問、自分のペースで"],
+    f1:"癒し", f1d:"あたたかい手描きイラストと癒しのBGM。",
+    f2:"脳トレ", f2d:"論理的思考力・観察力・計画力をきたえます。",
+    f3:"集中力アップ", f3d:"お絵かきパズルで心を落ち着けて集中。",
+    f4:"ねこ100匹を集めよう", f4d:"コックねこ、お医者さんねこ、消防士ねこ…どの子もサプライズ。",
+    privacy:"プライバシーポリシー", contact:"お問い合わせ" },
+  ko: { name:"고양이 탈출", tag:"하루 30분 · 힐링 · 두뇌 트레이닝 · 고양이 100마리 수집",
+    dl1:"곧 출시", dl2:"App Store", dl1live:"지금 다운로드",
+    m1:"게임 1: 고양이 탈출", m1l:["고양이를 터치하면 바라보는 방향으로 달려가요","순서를 잘 생각해서 모든 고양이를 탈출시켜요","100스테이지, 콤보 보너스"],
+    m2:"게임 2: 그림 퍼즐", m2l:["각 줄의 숫자대로 칸을 채워요","완성하면 픽셀 그림이 귀여운 고양이로 변해요","100개의 퍼즐을 내 속도대로"],
+    f1:"힐링", f1d:"따뜻한 손그림과 편안한 음악으로 하루의 휴식을.",
+    f2:"두뇌 트레이닝", f2d:"논리력, 관찰력, 계획력을 키워요.",
+    f3:"집중력 향상", f3d:"그림 퍼즐로 차분하게 집중해요.",
+    f4:"고양이 100마리 수집", f4d:"요리사 고양이, 의사 고양이, 소방관 고양이… 한 마리 한 마리가 깜짝 선물.",
+    privacy:"개인정보 처리방침", contact:"문의하기" }
+};
+
+function pick() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  const n = (navigator.language || "en").toLowerCase();
+  if (n.startsWith("zh")) return "zh";
+  if (n.startsWith("ja")) return "ja";
+  if (n.startsWith("ko")) return "ko";
+  return "en";
+}
+
+function apply(l) {
+  const t = T[l];
+  document.documentElement.lang = {zh:"zh-Hant", en:"en", ja:"ja", ko:"ko"}[l];
+  document.title = t.name + " – PixelCraft";
+  document.querySelectorAll("[data-t]").forEach(e => {
+    const k = e.dataset.t;
+    e.textContent = (k === "dl1" && APP_STORE_URL) ? t.dl1live : t[k];
+  });
+  document.querySelectorAll("[data-list]").forEach(e => {
+    e.innerHTML = "";
+    t[e.dataset.list].forEach(s => { const li = document.createElement("li"); li.textContent = s; e.appendChild(li); });
+  });
+  document.getElementById("hero").src = "img/header_" + l + ".jpg";
+  const sh = document.getElementById("shots");
+  sh.innerHTML = "";
+  for (let i = 1; i <= 5; i++) {
+    const im = document.createElement("img");
+    im.src = "img/shot_" + l + "_" + i + ".jpg"; im.alt = ""; im.loading = "lazy";
+    sh.appendChild(im);
+  }
+  const s = document.getElementById("store");
+  s.href = APP_STORE_URL || "#";
+  if (!APP_STORE_URL) s.style.opacity = .85;
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.set === l));
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => apply(b.dataset.set));
+apply(pick());
+</script>
+</body>
+</html>
